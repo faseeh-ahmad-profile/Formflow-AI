@@ -35,16 +35,6 @@ The complete demo should support this flow:
 
 ```text
 formflow-ai/
-├── .kiro/
-│   ├── steering/
-│   │   ├── product.md
-│   │   ├── tech.md
-│   │   └── structure.md
-│   └── specs/
-│       └── formflow-mvp/
-│           ├── requirements.md
-│           ├── design.md
-│           └── tasks.md
 ├── frontend/
 ├── backend/
 ├── extension/

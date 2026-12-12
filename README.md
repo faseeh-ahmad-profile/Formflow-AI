@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# FormFlow AI
 
-First, run the development server:
+**Fill repetitive online forms in seconds — with AI assistance and your approval.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+FormFlow AI is a web application and Chrome extension that extracts information from a user's natural-language description, stores it as a structured profile, detects form fields on websites, and suggests matching profile information for autofill.
+
+## Hackathon MVP
+
+The complete demo should support this flow:
+
+1. User enters a paragraph describing themselves.
+2. AI extracts the information into structured profile fields.
+3. User reviews and saves their profile.
+4. User opens a sample form in Chrome.
+5. Chrome extension detects supported form fields.
+6. AI maps saved profile information to those fields.
+7. Extension displays a preview of proposed values.
+8. User approves the selected values.
+9. Extension fills the fields.
+10. User manually submits the form.
+
+**Important:** Never automatically submit forms.
+
+## Tech Stack
+
+- Frontend: React + Vite + TypeScript
+- Styling: Tailwind CSS
+- Backend: Node.js + Express
+- Browser extension: Chrome Manifest V3
+- AI: LLM API called from the backend
+- Demo persistence: localStorage
+
+## Project Structure
+
+```text
+formflow-ai/
+├── .kiro/
+│   ├── steering/
+│   │   ├── product.md
+│   │   ├── tech.md
+│   │   └── structure.md
+│   └── specs/
+│       └── formflow-mvp/
+│           ├── requirements.md
+│           ├── design.md
+│           └── tasks.md
+├── frontend/
+├── backend/
+├── extension/
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Time Limit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project must be built in 120 minutes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Prioritize:
+1. Working profile extraction.
+2. Working Chrome extension.
+3. Accurate field mapping.
+4. User-approved autofill.
+5. Attractive UI.
+6. Demo reliability.
 
-## Learn More
+Do not implement authentication, payments, subscription plans, complex databases, or unnecessary features.
 
-To learn more about Next.js, take a look at the following resources:
+## Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run frontend:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Run backend:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Load the Chrome extension:
+1. Open chrome://extensions
+2. Enable Developer mode.
+3. Click Load unpacked.
+4. Select the extension directory.
+
+## Demo Data
+
+Use fictional information:
+
+- Name: Jordan Lee
+- Email: jlee@example.test
+- Phone: +1 202 555 0148
+- University: Northbridge University
+- Degree: Software Engineering
+- Study year: 3
+- Skills: React, TypeScript, Python
+
+## MVP Definition of Done
+
+A user can describe themselves, save a profile, open a test form, see suggested field mappings, approve the suggestions, and watch the extension fill the form successfully.

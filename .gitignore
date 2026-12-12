@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# FormFlow sub-projects
+node_modules/
+dist/
+!.env.example

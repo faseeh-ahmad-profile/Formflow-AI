@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northbridge Summer Research Program · Application</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; background: #f4f5f7; color: #1d2433; }
+      .bar { background: #14325c; color: #fff; padding: 14px 24px; font-weight: 600; letter-spacing: 0.2px; }
+      main { max-width: 760px; margin: 32px auto; padding: 0 16px 48px; }
+      h1 { font-size: 26px; margin: 0 0 4px; }
+      .lead { color: #5b6475; margin: 0 0 24px; }
+      form { background: #fff; border-radius: 10px; padding: 28px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+      fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+      legend { font-weight: 600; font-size: 16px; margin-bottom: 12px; color: #14325c; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .full { grid-column: 1 / -1; }
+      label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+      input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cdd3dd; border-radius: 6px; font: inherit; background: #fff; }
+      textarea { min-height: 90px; resize: vertical; }
+      .hint { font-size: 12px; color: #6b7385; margin-top: 4px; }
+      .actions { display: flex; gap: 12px; justify-content: flex-end; }
+      button { padding: 10px 20px; border-radius: 6px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+      .primary { background: #14325c; color: #fff; }
+      .secondary { background: #e7eaf0; color: #1d2433; }
+      #submitted { display: none; margin-top: 16px; padding: 12px 16px; background: #e7f4ea; color: #12502a; border-radius: 6px; }
+      .demo { font-size: 12px; color: #6b7385; text-align: center; margin-top: 16px; }
+      @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="bar">Northbridge University · Admissions</div>
+    <main>
+      <h1>Summer Research Program 2027</h1>
+      <p class="lead">Complete the application below. Fields marked * are required.</p>
+
+      <form id="application" action="#" autocomplete="off">
+        <fieldset>
+          <legend>Personal details</legend>
+          <div class="grid">
+            <div><label for="first-name">First Name *</label><input id="first-name" name="first_name" type="text" required /></div>
+            <div><label for="last-name">Last Name *</label><input id="last-name" name="last_name" type="text" required /></div>
+            <div><label for="email">Email Address *</label><input id="email" name="email" type="email" required /></div>
+            <div><label for="phone">Mobile Number</label><input id="phone" name="mobile" type="tel" /></div>
+            <div><label for="city">City</label><input id="city" name="city" type="text" /></div>
+            <div>
+              <label for="country">Country of residence</label>
+              <select id="country" name="country">
+                <option value="">Select a country</option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>Germany</option>
+                <option>India</option>
+                <option>United Kingdom</option>
+                <option value="US">USA</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Education</legend>
+          <div class="grid">
+            <div class="full"><label for="school">Current institution</label><input id="school" name="school" type="text" /></div>
+            <div><label for="major">Major / Field of study</label><input id="major" name="major" type="text" /></div>
+            <div><label for="year">Year of study</label><input id="year" name="year_of_study" type="text" placeholder="e.g. Second year" /></div>
+            <div class="full">
+              <label for="skills">Relevant skills</label>
+              <textarea id="skills" name="skills"></textarea>
+              <div class="hint">List technical and soft skills, separated by commas.</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your application</legend>
+          <div class="grid">
+            <div class="full">
+              <label for="hobbies">Hobbies &amp; interests</label>
+              <input id="hobbies" name="hobbies" type="text" />
+            </div>
+            <div class="full">
+              <label for="motivation">Why do you want to join this program?</label>
+              <textarea id="motivation" name="motivation"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Account &amp; fee</legend>
+          <div class="grid">
+            <div><label for="password">Create a password</label><input id="password" name="password" type="password" /></div>
+            <div><label for="card">Card number (application fee)</label><input id="card" name="card_number" type="text" inputmode="numeric" /></div>
+            <div><label for="passport">Passport number</label><input id="passport" name="passport_number" type="text" /></div>
+          </div>
+        </fieldset>
+
+        <input type="hidden" name="csrf_token" value="demo" />
+
+        <div class="actions">
+          <button type="reset" class="secondary">Clear</button>
+          <button type="submit" class="primary">Submit application</button>
+        </div>
+        <div id="submitted" role="status">Application submitted. (Demo only, nothing was sent.)</div>
+      </form>
+      <p class="demo">Fictional demo form for FormFlow AI. Nothing is sent anywhere.</p>
+    </main>
+    <script>
+      document.getElementById("application").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("submitted").style.display = "block";
+      });
+    </script>
+  </body>
+</html>
